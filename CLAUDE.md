@@ -3,6 +3,7 @@
 ## Docs
 
 - `PRD.md`: read before you add or change a feature, a business rule or an API response, and before you write a spec.
+- `ROADMAP.md`: read when you choose what to work on next, or when you finish a task listed there.
 
 ## Reuse, do not rebuild
 
