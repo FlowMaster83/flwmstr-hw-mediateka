@@ -45,6 +45,8 @@ A person can filter their media list by item type, so the list shows only books,
 - A `type` value other than `book`, `movie`, `series` or `game` returns 400. Example: `type=podcast`.
 - Values are case sensitive, as for `status`. `Book` returns 400.
 - An empty value (`type=`) returns 400. An empty value is not the same as a missing parameter.
+- Spaces at the start or end of the value are ignored. `type=%20book` works as `type=book`.
+- A value that is empty after the spaces are removed (`type=%20`) returns 400. A space inside the value (`type=boo%20k`) returns 400.
 - A `type` that appears more than once in the query returns 400. Example: `type=book&type=movie`.
 - `type` combined with `status` can match no item. The result is then an empty list with correct totals.
 - A list with no items returns an empty list with correct totals.
@@ -61,5 +63,3 @@ A person can filter their media list by item type, so the list shows only books,
 - A change of the rules of `status`, `sort`, `order`, `page` and `perPage`.
 
 ## Open questions
-
-- How should a `type` value with leading or trailing spaces behave, for example `type=%20book`? The owner did not decide. It is not tested until decided.

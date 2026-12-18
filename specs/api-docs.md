@@ -98,5 +98,3 @@ Media list:
 - Login from the page over plain HTTP in production. The session cookie is sent over HTTPS only there, and this task does not change that.
 
 ## Open questions
-
-None.

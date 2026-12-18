@@ -31,7 +31,8 @@ export const updateMediaSchema = z
 export const listMediaQuerySchema = z
   .object({
     status: mediaStatusSchema.optional(),
-    type: mediaTypeSchema.optional(),
+    // Spaces around the value are ignored: `type=%20book` works as `type=book`.
+    type: z.string().trim().pipe(mediaTypeSchema).optional(),
     sort: z.enum(["createdAt", "rating"]).optional(),
     order: z.enum(["asc", "desc"]).optional(),
     page: z.coerce.number().int().min(1).default(1),

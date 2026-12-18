@@ -486,10 +486,23 @@ describe("GET /media type filter", () => {
     });
   });
 
+  it.each(["?type=%20book", "?type=book%20", "?type=%20book%20"])(
+    "trims the spaces around the type in %s",
+    async (query) => {
+      const body = await get(query);
+
+      expect(body.totalItems).toBe(5);
+      expect(body.items.every((item) => item.type === "book")).toBe(true);
+    },
+  );
+
   it.each([
     "?type=podcast",
     "?type=Book",
     "?type=",
+    "?type=%20",
+    "?type=%20Book",
+    "?type=boo%20k",
     "?type=book&type=movie",
     "?type=book&type=book",
   ])("rejects %s with 400", async (query) => {

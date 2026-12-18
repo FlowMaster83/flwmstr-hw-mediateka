@@ -60,5 +60,3 @@ A person can sort their media list by rating, so the best-rated items come first
 - A change of the default order.
 
 ## Open questions
-
-None.
