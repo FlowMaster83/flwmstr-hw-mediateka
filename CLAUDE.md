@@ -4,6 +4,7 @@
 
 - `PRD.md`: read before you add or change a feature, a business rule or an API response, and before you write a spec.
 - `ROADMAP.md`: read when you choose what to work on next, or when you finish a task listed there.
+- `specs/`: read the spec of a feature before you work on that feature. The feature is done when every item under "Done when" in its spec is met.
 
 ## Reuse, do not rebuild
 
