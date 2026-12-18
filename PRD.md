@@ -14,6 +14,7 @@ A REST API for a personal media list. Each user is one person who keeps their ow
 - Register, log in, log out, read the current user (`/auth/*`).
 - Create, read, update, delete and list media items (`/media`, `/media/:id`).
 - List filter by `status`, with pagination.
+- List sort by `createdAt` or `rating` (`sort`, `order`).
 
 ## Media item
 
@@ -32,7 +33,7 @@ Fields: `title`, `type` (`book`, `movie`, `series`, `game`), `status` (`planned`
 9. Any status transition is allowed.
 10. Duplicates are allowed. There is no uniqueness on title.
 11. Deletion is hard. There is no trash.
-12. List order: newest first. Page size is 1 to 100, default 20.
+12. List order: newest first by default. `sort=rating` orders by rating (highest first by default); items without a rating come last. `order` (`asc`, `desc`) needs `sort`. Page size is 1 to 100, default 20.
 13. Passwords have at least 8 characters. Emails are lowercased and unique.
 14. A session lasts 7 days, with no renewal.
 15. API messages are in English.
@@ -61,7 +62,7 @@ Roles, shared lists, password reset, account changes, login rate limits, soft de
 | Default status `planned` | `src/media/media.schema.ts:14` |
 | Unknown fields rejected; update needs at least one field | `src/media/media.schema.ts:11, 18-29` |
 | `page` ≥ 1, default 1; `perPage` 1 to 100, default 20 | `src/media/media.schema.ts:33-34` |
-| List sorted by `createdAt` desc, then `id` desc | `src/media/media.service.ts:51` |
+| List sorted by `createdAt` desc, then `id` desc, unless `sort` and `order` say otherwise | `src/media/media.service.ts:44-57` |
 | Foreign or missing item gives 404 | `src/media/media.service.ts:66-73, 119-125` |
 | Hard delete | `src/media/media.service.ts:120` |
 | Email lowercased; password at least 8 | `src/auth/auth.schema.ts:3, 7` |

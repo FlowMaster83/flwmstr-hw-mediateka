@@ -113,7 +113,9 @@ paths:
       tags: [Media]
       summary: List media items
       description: |
-        Returns the items of the current user, newest first. A `page` after the last page returns an empty `items` list with correct totals.
+        Returns the items of the current user, newest first by default. A `page` after the last page returns an empty `items` list with correct totals.
+
+        Use `sort` and `order` to change the order. With `sort=rating`, items without a rating come last for both `asc` and `desc`. Items with the same rating come newest first. `order` without `sort` returns 400. Values are case sensitive. An empty value, or a `sort` or `order` that appears more than once, returns 400.
       security:
         - sessionCookie: []
       parameters:
@@ -122,6 +124,20 @@ paths:
           description: Return only items with this status.
           schema:
             $ref: "#/components/schemas/MediaStatus"
+        - name: sort
+          in: query
+          description: Field to sort by.
+          schema:
+            type: string
+            enum: [createdAt, rating]
+            default: createdAt
+        - name: order
+          in: query
+          description: Sort direction. Requires `sort`. Default is `desc`, so the newest or the highest-rated items come first.
+          schema:
+            type: string
+            enum: [asc, desc]
+            default: desc
         - name: page
           in: query
           description: Page number, 1 or more.

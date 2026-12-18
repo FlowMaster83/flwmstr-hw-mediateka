@@ -1,3 +1,3 @@
 - done: API documentation: the app serves a Swagger UI page. For every endpoint the page shows what it accepts, what it returns and which errors it gives. From the page you can log in as the demo user and run a request. The API is described in `docs/openapi.yaml` (OpenAPI). A test fails when a route and the description do not match. `README.md` explains how to open the page. The Docs section of `CLAUDE.md` has a line: update `docs/openapi.yaml` when an endpoint changes
-- todo: sort the media list by rating
+- done: sort the media list by rating: `GET /media` accepts `sort` (`createdAt`, `rating`) and `order` (`asc`, `desc`). Without them the order is newest first, as before. Items without a rating come last. It works with the `status` filter and with pages. The spec is `specs/sort-by-rating.md`
 - todo: filter the media list by type
