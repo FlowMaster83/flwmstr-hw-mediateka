@@ -31,6 +31,7 @@ export const updateMediaSchema = z
 export const listMediaQuerySchema = z
   .object({
     status: mediaStatusSchema.optional(),
+    type: mediaTypeSchema.optional(),
     sort: z.enum(["createdAt", "rating"]).optional(),
     order: z.enum(["asc", "desc"]).optional(),
     page: z.coerce.number().int().min(1).default(1),
@@ -46,6 +47,7 @@ export const mediaIdParamsSchema = z.object({
 });
 
 export type MediaStatusValue = z.infer<typeof mediaStatusSchema>;
+export type MediaTypeValue = z.infer<typeof mediaTypeSchema>;
 export type CreateMediaInput = z.infer<typeof createMediaSchema>;
 export type UpdateMediaInput = z.infer<typeof updateMediaSchema>;
 export type ListMediaQuery = z.infer<typeof listMediaQuerySchema>;

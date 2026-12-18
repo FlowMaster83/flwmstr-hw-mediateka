@@ -13,7 +13,7 @@ A REST API for a personal media list. Each user is one person who keeps their ow
 
 - Register, log in, log out, read the current user (`/auth/*`).
 - Create, read, update, delete and list media items (`/media`, `/media/:id`).
-- List filter by `status`, with pagination.
+- List filter by `status` and by `type` (one type per request), with pagination.
 - List sort by `createdAt` or `rating` (`sort`, `order`).
 
 ## Media item
@@ -40,7 +40,7 @@ Fields: `title`, `type` (`book`, `movie`, `series`, `game`), `status` (`planned`
 
 ## Out of scope for now
 
-Roles, shared lists, password reset, account changes, login rate limits, soft delete, new media types, extra list filters.
+Roles, shared lists, password reset, account changes, login rate limits, soft delete, new media types, extra list filters (other than `status` and `type`).
 
 ## Open questions
 

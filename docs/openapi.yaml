@@ -124,6 +124,11 @@ paths:
           description: Return only items with this status.
           schema:
             $ref: "#/components/schemas/MediaStatus"
+        - name: type
+          in: query
+          description: Return only items of this type. One value only. It works together with `status`, `sort`, `order` and the pages, and `totalItems` and `totalPages` count only the filtered items. A value that is not a type, a wrong case, an empty value or a `type` that appears more than once returns 400.
+          schema:
+            $ref: "#/components/schemas/MediaType"
         - name: sort
           in: query
           description: Field to sort by.

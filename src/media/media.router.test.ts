@@ -368,6 +368,152 @@ describe("GET /media sorting", () => {
   });
 });
 
+describe("GET /media type filter", () => {
+  type Body = {
+    items: { title: string; type: string; status: string }[];
+    page: number;
+    totalItems: number;
+    totalPages: number;
+  };
+
+  async function get(query: string): Promise<Body> {
+    const res = await agent.get(`/media${query}`);
+    expect(res.status).toBe(200);
+    return res.body as Body;
+  }
+
+  async function titles(query: string): Promise<string[]> {
+    return (await get(query)).items.map((item) => item.title);
+  }
+
+  beforeEach(async () => {
+    const items = [
+      { title: "Book-1", type: "book" },
+      { title: "Book-2-3", type: "book", status: "completed", rating: 3 },
+      { title: "Book-3-5", type: "book", status: "completed", rating: 5 },
+      { title: "Book-4", type: "book", status: "in_progress" },
+      { title: "Book-5-3", type: "book", status: "completed", rating: 3 },
+      { title: "Movie-1", type: "movie", status: "completed", rating: 4 },
+      { title: "Movie-2", type: "movie" },
+      { title: "Series-1", type: "series" },
+    ];
+    for (const item of items) {
+      await agent.post("/media").send(item);
+    }
+  });
+
+  it.each([
+    ["book", 5],
+    ["movie", 2],
+    ["series", 1],
+  ])("lists only items of the type %s", async (type, count) => {
+    const body = await get(`?type=${type}`);
+
+    expect(body.items).toHaveLength(count);
+    expect(body.items.every((item) => item.type === type)).toBe(true);
+    expect(body.totalItems).toBe(count);
+  });
+
+  it("counts only the filtered items in the totals", async () => {
+    const body = await get("?type=book&perPage=2");
+
+    expect(body).toMatchObject({
+      items: [{ title: "Book-5-3" }, { title: "Book-4" }],
+      totalItems: 5,
+      totalPages: 3,
+    });
+  });
+
+  it("lists all types without the filter", async () => {
+    const body = await get("?perPage=100");
+
+    expect(body.totalItems).toBe(8);
+  });
+
+  it("combines with the status filter", async () => {
+    expect(await titles("?type=book&status=completed")).toEqual([
+      "Book-5-3",
+      "Book-3-5",
+      "Book-2-3",
+    ]);
+  });
+
+  it("sorts only the filtered items", async () => {
+    expect(await titles("?type=book&sort=rating")).toEqual([
+      "Book-3-5",
+      "Book-5-3",
+      "Book-2-3",
+      "Book-4",
+      "Book-1",
+    ]);
+    expect(await titles("?type=book&sort=rating&order=asc")).toEqual([
+      "Book-5-3",
+      "Book-2-3",
+      "Book-3-5",
+      "Book-4",
+      "Book-1",
+    ]);
+  });
+
+  it("keeps the order across pages without repeats or gaps", async () => {
+    const full = await titles("?type=book&sort=rating");
+    const page1 = await titles("?type=book&sort=rating&perPage=2&page=1");
+    const page2 = await titles("?type=book&sort=rating&perPage=2&page=2");
+    const page3 = await titles("?type=book&sort=rating&perPage=2&page=3");
+
+    expect([...page1, ...page2, ...page3]).toEqual(full);
+  });
+
+  it("returns an empty list when no item matches", async () => {
+    expect(await get("?type=game")).toMatchObject({
+      items: [],
+      totalItems: 0,
+      totalPages: 0,
+    });
+    expect(await get("?type=series&status=completed")).toMatchObject({
+      items: [],
+      totalItems: 0,
+      totalPages: 0,
+    });
+  });
+
+  it("returns an empty list with the totals after the last page", async () => {
+    expect(await get("?type=movie&page=5")).toMatchObject({
+      items: [],
+      page: 5,
+      totalItems: 2,
+      totalPages: 1,
+    });
+  });
+
+  it.each([
+    "?type=podcast",
+    "?type=Book",
+    "?type=",
+    "?type=book&type=movie",
+    "?type=book&type=book",
+  ])("rejects %s with 400", async (query) => {
+    const res = await agent.get(`/media${query}`);
+
+    expect(res.status).toBe(400);
+  });
+
+  it("ignores the items of other users", async () => {
+    const otherAgent = request.agent(app);
+    await otherAgent
+      .post("/auth/register")
+      .send({ email: "other@example.com", password: "password123" });
+    await otherAgent.post("/media").send({ title: "Hades", type: "game" });
+    await otherAgent.post("/media").send({ title: "Emma", type: "book" });
+
+    expect(await get("?type=game")).toMatchObject({
+      items: [],
+      totalItems: 0,
+    });
+    expect((await get("?type=book")).totalItems).toBe(5);
+  });
+});
+
 describe("another user's items", () => {
   beforeEach(async () => {
     const otherAgent = request.agent(app);
