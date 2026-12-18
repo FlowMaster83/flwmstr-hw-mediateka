@@ -10,8 +10,8 @@ A person who runs the app can read what every endpoint accepts, returns and reje
 
 ### The page
 
-- `GET /docs` shows an interactive API page.
-- `GET /docs/` with a trailing slash shows the same page.
+- `GET /docs/` shows an interactive API page.
+- `GET /docs` without a trailing slash redirects (301) to `/docs/`.
 - The page opens without logging in.
 - The page opens in every run mode, including production.
 - The page opens and works without internet access.
@@ -46,6 +46,7 @@ A person who runs the app can read what every endpoint accepts, returns and reje
 - A test fails when the app has a route that `docs/openapi.yaml` does not describe.
 - A test fails when `docs/openapi.yaml` describes a route that the app does not have.
 - The test ignores `/docs`. The description does not list it.
+- Tests check that `/docs` redirects to `/docs/`, that `/docs/` opens without a session, and that `/docs/openapi.yaml` returns 404.
 - The "Docs" section of `CLAUDE.md` says: update `docs/openapi.yaml` when an endpoint changes.
 - `README.md` explains how to open the page.
 

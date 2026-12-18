@@ -85,6 +85,18 @@ curl.exe -b cookies.txt http://localhost:3000/auth/me
 curl.exe -b cookies.txt http://localhost:3000/media
 ```
 
+## API documentation
+
+The server shows the API description as a Swagger UI page. The page needs no login and no internet access.
+
+1. Run `npm run db:reset` once, so that the demo user exists.
+2. Start the server with `npm run dev`.
+3. Open `http://localhost:3000/docs`.
+4. Open `POST /auth/login`, click "Try it out" and click "Execute". The example body is the demo user.
+5. Run any request that has a lock icon. The browser keeps the session cookie.
+
+The description is in `docs/openapi.yaml`. A test fails when a route and the description do not match. Update the file when an endpoint changes.
+
 ## Scripts
 
 | Script                 | What it does                                                   |
