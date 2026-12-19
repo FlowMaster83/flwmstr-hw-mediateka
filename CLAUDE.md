@@ -22,7 +22,11 @@ Domains live in `src/<domain>/` as `<domain>.router.ts`, `.controller.ts`, `.ser
 
 ## Checks
 
-Before you report a change, run the typecheck, lint and format-check scripts from `package.json`.
+Before you report a change, run these commands:
+
+- `npm run typecheck`
+- `npm run lint`
+- `npm run format:check`
 
 ## Gotchas
 
